@@ -1,0 +1,304 @@
+----------------------------------------------------------------------------------
+
+# Documentação Simplificada – AP1/AP2 (Programação em C)
+
+----------------------------------------------------------------------------------
+
+## O que é programação?
+
+A programação nada mais é do que solucionar problemas onde você analisa eles,
+busca formas de solucioná-los e usa uma linguagem para conversar com uma máquina 
+para que essa solução se torne usual e prática dentro de um sistema que responde
+à solução do problema.
+
+----------------------------------------------------------------------------------
+
+## Bibliotecas básicas
+
+### #include <stdio.h>
+
+* Responsável por funções de entrada e saída
+* Permite usar: printf e scanf
+
+### #include <stdlib.h>
+
+* Contém funções auxiliares
+* Ex: alocação de memória, controle de programa
+
+----------------------------------------------------------------------------------
+
+## Funções principais
+
+### printf
+
+* Serve para mostrar informações na tela do terminal
+
+Exemplo:
+printf("Olá mundo");
+
+----------------------------------------------------------------------------------
+
+### scanf
+
+* Serve para ler dados do usuário e armazená-los
+
+Exemplo:
+scanf("%d", &numero);
+
+----------------------------------------------------------------------------------
+
+## Especificadores de formato (%)
+
+Usados no printf e scanf
+
+%d ou %i: Imprime/lê inteiros com sinal (int).
+%f: Imprime/lê números de ponto flutuante de precisão simples (float).
+%.2f: Formata um float para mostrar apenas 2 casas decimais (float).
+%lf: Imprime/lê números de ponto flutuante de precisão dupla (double).
+%c: Imprime/lê um único caractere (char).
+%s: Imprime/lê uma string de caracteres (cadeia de caracteres).
+%u: Imprime/lê inteiros sem sinal (unsigned int).
+%x ou %X: Imprime/lê inteiros em formato hexadecimal (minúsculo ou maiúsculo).
+%o: Imprime/lê inteiros em formato octal.
+%p: Imprime o valor de um ponteiro (endereço de memória).
+
+Exemplo:
+printf("%d", idade);
+
+----------------------------------------------------------------------------------
+
+## Tipos de dados
+
+int → números inteiros
+float → números com decimal
+char → caracteres
+double → decimal com mais precisão
+void → representa a ausência de valor
+
+----------------------------------------------------------------------------------
+
+## Variáveis
+
+* Espaço para armazenar dados; cada dado tem um tipo
+
+Exemplo:
+int idade = 18;
+
+----------------------------------------------------------------------------------
+
+## Estruturas de decisão
+
+Usadas para tomar decisões no código
+
+if (condição) {
+// executa se for verdadeiro
+}
+
+else if (condicao2) {
+// executa se a primeira for falsa e essa for verdadeira
+}
+
+else {
+// executa se for falso
+}
+
+----------------------------------------------------------------------------------
+
+## Estruturas de repetição
+
+for → repete um número definido de vezes
+while → repete enquanto a condição for verdadeira
+
+Exemplo do for:
+
+for(int i = 0; i < 5; i++) {
+printf("%d", i);
+}
+
+Exemplo do while:
+
+int i = 0;
+
+while (i < 5) {
+printf("%d\n", i);
+i++;
+}
+
+----------------------------------------------------------------------------------
+
+## Funções
+
+* Blocos de código reutilizáveis
+
+Exemplo:
+
+int soma(int a, int b){
+return a + b;
+}
+
+* Para chamar a função:
+  soma(1,4);
+  // retorna 5.
+
+----------------------------------------------------------------------------------
+
+## Ponteiros
+
+### O que é um ponteiro?
+
+* Um ponteiro é uma variável que armazena o **endereço de memória** de outra variável
+
+----------------------------------------------------------------------------------
+
+### Operadores importantes
+
+& → “endereço de” (pega o endereço da variável)
+
+* → “conteúdo de” (acessa o valor armazenado no endereço)
+
+----------------------------------------------------------------------------------
+
+### Exemplo básico
+
+int x = 10;
+int *p = &x;
+
+Explicação:
+
+* x armazena o valor 10
+* p guarda o endereço de x
+
+----------------------------------------------------------------------------------
+
+### Acessando valores
+
+printf("%d", x);   → mostra 10
+printf("%d", *p);  → também mostra 10
+
+// Porque *p acessa o valor que está no endereço guardado
+
+----------------------------------------------------------------------------------
+
+### Alterando valor usando ponteiro
+
+*p = 20;
+
+Agora:
+
+* x passa a valer 20
+
+// O ponteiro consegue alterar diretamente a variável original
+
+----------------------------------------------------------------------------------
+
+### Ponteiros e scanf
+
+int x;
+scanf("%d", &x);
+
+Aqui usamos &x porque:
+
+* scanf precisa do endereço para guardar o valor digitado
+
+----------------------------------------------------------------------------------
+
+### Ponteiro para ponteiro (nível extra)
+
+int x = 10;
+int *p = &x;
+int **pp = &p;
+
+pp guarda o endereço de p
+
+----------------------------------------------------------------------------------
+
+### Cuidados importantes
+
+* Nunca usar ponteiro sem inicializar
+* Evitar acessar ponteiro NULL
+* Sempre saber para onde ele está apontando
+
+----------------------------------------------------------------------------------
+
+### Quando usar ponteiros?
+
+* Passar valores para funções
+* Trabalhar com memória dinâmica (malloc)
+* Manipular estruturas mais avançadas
+
+----------------------------------------------------------------------------------
+
+## Alocação dinâmica: malloc
+
+----------------------------------------------------------------------------------
+
+### O que é malloc?
+
+* `malloc` é uma função usada para **alocar memória dinamicamente**
+* Ou seja, você cria espaço na memória **durante a execução do programa**
+
+----------------------------------------------------------------------------------
+
+### Sintaxe básica
+
+ponteiro = (tipo*) malloc(quantidade * sizeof(tipo));
+
+----------------------------------------------------------------------------------
+
+### Exemplo simples
+
+int *v;
+
+v = (int*) malloc(5 * sizeof(int));
+
+----------------------------------------------------------------------------------
+
+### Explicação
+
+* `malloc` reserva espaço para 5 inteiros
+
+* `sizeof(int)` garante o tamanho correto
+
+* `v` passa a apontar para esse espaço na memória
+
+* Agora você pode usar como vetor:
+
+v[0] = 10;
+
+----------------------------------------------------------------------------------
+
+### Uso com struct (exemplo)
+
+struct Pessoa {
+char nome[30];
+int idade;
+};
+
+struct Pessoa *p;
+
+p = (struct Pessoa*) malloc(sizeof(struct Pessoa));
+
+----------------------------------------------------------------------------------
+
+### Liberando memória
+
+Depois de usar, é importante liberar:
+
+free(v);
+
+* Isso evita vazamento de memória
+
+----------------------------------------------------------------------------------
+
+### Cuidados importantes
+
+* Sempre verificar se malloc funcionou:
+
+if (v == NULL) {
+printf("Erro de alocação");
+}
+
+* Não usar memória sem alocar
+* Sempre dar free depois
+
+----------------------------------------------------------------------------------

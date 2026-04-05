@@ -1,0 +1,40 @@
+Boas Práticas de Programação
+
+1. Usar nomes claros para variáveis
+- Prefira nomes que expliquem o que a variável faz (ex: idade, salario)
+
+2. Manter o código organizado (indentação)
+- Use espaçamento correto para facilitar a leitura
+
+3. Evitar repetição de código
+- Use funções para reutilizar trechos
+
+4. Criar funções pequenas
+- Cada função deve ter uma única responsabilidade
+
+5. Comentar apenas quando necessário
+- Explique partes importantes, não o óbvio
+
+6. Evitar variáveis globais
+- Prefira passar dados por parâmetros
+
+7. Inicializar variáveis
+- Sempre atribua um valor inicial
+
+8. Validar dados de entrada
+- Verifique se o usuário digitou valores válidos
+
+9. Usar constantes (const)
+- Para valores que não mudam
+
+10. Organizar o código
+- Bibliotecas no topo
+- Funções separadas
+- main limpo
+
+Resumo:
+Um bom código deve ser:
+- Legível
+- Organizado
+- Reutilizável
+- Seguro
